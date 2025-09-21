@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TelegramStarsShop</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffffff; /* белый цвет фона */
+            color: #333; /* темный цвет текста */
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(90deg, #FF4500, #FFAA00);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        nav {
+            margin: 10px 0;
+        }
+        nav a {
+            color: #FFD700; /* золотой цвет */
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #FF4500; /* эффект наведения */
+        }
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        h2 {
+            color: #FFA500; /* оранжевый цвет */
+        }
+        .container {
+            width: 80%;
+            margin: auto;
+            padding: 20px;
+        }
+        .product {
+            background-color: #f0f0f0; /* светлый фон продукта */
+            border: 2px solid #FFD700;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+        .footer {
+            text-align: center;
+            padding: 20px 0;
+            background: linear-gradient(90deg, #FF4500, #FFAA00);
+            position: relative;
+            bottom: 0;
+            width: 100%;
+            color: white;
+        }
+        button {
+            background-color: #FFD700;
+            border: none;
+            color: black;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        button:hover {
+            background-color: #FFAA00;
+            transform: scale(1.05);
+        }
+        .testimonial, .faq, .form-container {
+            background-color: #f0f0f0; /* светлый фон */
+            border: 1px solid #FFD700;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        .form-container input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #FFD700;
+            border-radius: 5px;
+        }
+        .form-hidden {
+            display: none;
+        }
+        @media (max-width: 600px) {
+            .container {
+                width: 100%;
+                padding: 10px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+    <script>
+        function showFormAndScroll(productName) {
+            document.getElementById('form-container').classList.remove('form-hidden');
+            document.getElementById('selected-product').innerText = productName;
+            document.getElementById('form-container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault(); // предотвращаем стандартное поведение формы
+            // Здесь вы можете добавить логику для обработки данных формы
+
+            // Перенаправляем на страницу оплаты
+            window.location.href = "payment.html"; // Замените на фактический адрес страницы оплаты
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Добро пожаловать в TelegramStarsShop</h1>
+        <nav>
+            <a href="#about">О нас</a>
+            <a href="#products">Продукты</a>
+            <a href="#testimonials">Отзывы</a>
+            <a href="#faq">Часто задаваемые вопросы</a>
+            <a href="#payment-methods">Способы оплаты</a>
+            <a href="#contact">Контакты</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section id="about">
+            <h2>О нас</h2>
+            <p>Мы предлагаем вам возможность покупать виртуальную валюту для Telegram с максимальной выгодой и удобством. Наша платформа гарантирует безопасность и стабильность при каждой транзакции.</p>
+        </section>
+
+        <section id="products">
+            <h2>Наши продукты</h2>
+            <div class="product">
+                <h3>100 Stars (Звёзд)</h3>
+                <p>Цена: 179 RUB</p>
+                <button onclick="showFormAndScroll('100 Stars')">Купить</button>
+            </div>
+            <div class="product">
+                <h3>250 Stars (Звёзд)</h3>
+                <p>Цена: 424 RUB</p>
+                <button onclick="showFormAndScroll('250 Stars')">Купить</button>
+            </div>
+            <div class="product">
+                <h3>500 Stars (Звёзд)</h3>
+                <p>Цена: 830 RUB</p>
+                <button onclick="showFormAndScroll('500 Stars')">Купить</button>
+            </div>
+            <div class="product">
+                <h3>1000 Stars (Звёзд)</h3>
+                <p>Цена: 1650 RUB</p>
+                <button onclick="showFormAndScroll('1000 Stars')">Купить</button>
+            </div>
+            <div class="product">
+                <h3>2500 Stars (Звёзд)</h3>
+                <p>Цена: 4100 RUB</p>
+                <button onclick="showFormAndScroll('2500 Stars')">Купить</button>
+            </div>
+            <div class="product">
+                <h3>10000 Stars (Звёзд)</h3>
+                <p>Цена: 16400 RUB</p>
+                <button onclick="showFormAndScroll('10000 Stars')">Купить</button>
+            </div>
+        </section>
+
+        <div id="form-container" class="form-container form-hidden">
+            <h2>Заказ на покупку <span id="selected-product"></span></h2>
+            <form onsubmit="handleSubmit(event)">
+                <label for="username">Имя пользователя Telegram:</label>
+                <input type="text" id="username" name="username" required>
+                <label for="email">Электронная почта:</label>
+                <input type="email" id="email" name="email" required>
+                <button type="submit">Подтвердить покупку</button>
+            </form>
+        </div>
+
+        <section id="testimonials">
+            <h2>Отзывы клиентов</h2>
+            <div class="testimonial">
+                <p>«Отличный сервис! Быстро и безопасно» - Анна</p>
+            </div>
+            <div class="testimonial">
+                <p>«Супер! Всегда довольна покупками!» - Иван</p>
+            </div>
+            <div class="testimonial">
+                <p>«Лучший магазин для покупки валюты для Telegram!» - Ольга</p>
+            </div>
+        </section>
+
+        <section id="faq">
+            <h2>Часто задаваемые вопросы</h2>
+            <div class="faq">
+                <strong>1. Как я могу оплатить товары?</strong>
+                <p>Вы можете использовать различные способы оплаты, включая кредитные карты и электронные кошельки.</p>
+            </div>
+            <div class="faq">
+                <strong>2. Как быстро я получу валюту после покупки?</strong>
+                <p>Обычно валюту вы получите мгновенно после подтверждения оплаты.</p>
+            </div>
+            <div class="faq">
+                <strong>3. Как гарантируется безопасность моих данных?</strong>
+                <p>Мы используем современные технологии шифрования для защиты ваших данных при покупках.</p>
+            </div>
+        </section>
+
+        <section id="payment-methods">
+            <h2>Способы оплаты</h2>
+            <div class="faq">
+                <strong>Мы принимаем следующие способы оплаты:</strong>
+                <ul>
+                    <li>Visa</li>
+                    <li>Mastercard</li>
+                    <li>Мир</li>
+                </ul>
+                <p>Вы можете безопасно оплатить ваши покупки с помощью кредитных и дебетовых карт. Все транзакции защищены шифрованием.</p>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 TelegramStarsShop. Все права защищены.</p>
+        <div>
+            <a href="#contact" style="color: white;">Связаться с нами +7 (906)740-24-26 </a>
+        </div>
+    </footer>
+</body>
+</html>
